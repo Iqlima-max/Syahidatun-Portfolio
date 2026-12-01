@@ -1,0 +1,179 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Syahidatun Iqlima | Personal Portfolio</title>
+
+    <!-- Connect CSS -->
+    <link rel="stylesheet" href="index.css">
+
+   <!-- Font Awesome Icons -->
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+
+    <header class="header">
+
+        <a href="#home" class="logo">
+            PERSONAL PORTFOLIO
+        </a>
+
+        <nav class="navbar">
+    <a href="index.html">Home</a>
+    <a href="aboutMe.html">About Me</a>
+    <a href="experience.html">Experience</a>
+    <a href="skill.html">Skill</a>
+    <a href="education.html">Education</a>
+    <a href="family.html">Family</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="interest.html">Interest</a>
+    <a href="contact.html">Contact</a>
+
+    <button id="theme-toggle" class="theme-toggle" aria-label="Switch theme">
+    <i class="fa-solid fa-moon"></i>
+</button>
+</nav>
+    </header>
+
+
+    <!-- HOMEPAGE -->
+
+    <section class="home" id="home">
+
+        <!-- LEFT CONTENT -->
+
+        <div class="home-content">
+
+            <p class="greeting">
+                <marquee>HELLO THERE!👋  안녕하세요!👋  你好!👋  こんにちは!👋</marquee>
+            </p>
+
+            <h1>
+                <i>Syahidatun Iqlima</span></i>
+            </h1>
+
+            <h2>
+                Information Management Student
+            </h2>
+
+            <p class="description">
+                Welcome to my personal portfolio.
+                I am passionate about learning,
+                creativity and developing new skills.
+                Explore my website to know more about me.
+            </p>
+    <!-- DIGITAL CLOCK -->
+
+	<div class="malaysia-clock">
+
+  	<p class="clock-label">LOCAL TIME</p>
+
+   	<div id="my-clock">00:00:00 AM</div>
+
+    	<p id="my-date">LOADING DATE...</p>
+
+	</div>
+	<a href="aboutMe.html" class="about-btn">
+    Get To Know Me
+    <i class="fa-solid fa-arrow-right"></i>
+</a>
+               
+<!-- SOCIAL MEDIA -->
+
+<div class="social-media">
+
+    <a href="https://www.instagram.com/misyooky/"
+       target="_blank" rel="noopener noreferrer">
+        <i class="fa-brands fa-instagram"></i>
+    </a>
+
+    <a href="https://www.tiktok.com/@misyooky_"
+       target="_blank" rel="noopener noreferrer">
+        <i class="fa-brands fa-tiktok"></i>
+    </a>
+
+    <a href="https://www.facebook.com/share/1AHs4cSbCu/"
+       target="_blank" rel="noopener noreferrer">
+        <i class="fa-brands fa-facebook"></i>
+    </a>
+
+    <a href="https://www.linkedin.com/in/syahidatun-iqlima-binti-shahibudil-akmar-5433493a0/"
+       target="_blank" rel="noopener noreferrer">
+        <i class="fa-brands fa-linkedin"></i>
+    </a>
+
+</div>
+        </div>
+
+      <!-- RIGHT PROFILE IMAGE -->
+
+         <div class="home-image">
+
+            <div class="image-glow"></div>
+
+            <img src="images/profile.png"
+                 alt="Mima Profile Photo">
+
+        </div>
+
+
+        <!-- BOTTOM DETAILS -->
+
+    
+    </section>
+	<footer class= "footer">
+		<p>
+			&copy 2026 SYAHIDATUN IQLIMA.
+			ALL RIGHTS RESERVED.
+		</p>
+		<p>
+			DESIGN AS A PERSONAL WEBSITE.
+		</p>
+	</footer>
+<body>
+
+<script>
+    function updateClock() {
+        const now = new Date();
+
+        const time = now.toLocaleTimeString("en-MY", {
+            timeZone: "Asia/Kuala_Lumpur",
+            hour: "2-digit",
+            minute: "2-digit",
+            second: "2-digit",
+            hour12: true
+        });
+
+        const date = now.toLocaleDateString("en-MY", {
+            timeZone: "Asia/Kuala_Lumpur",
+            weekday: "long",
+            day: "2-digit",
+            month: "long",
+            year: "numeric"
+        });
+
+        document.getElementById("my-clock").textContent = time;
+        document.getElementById("my-date").textContent = date.toUpperCase();
+    }
+
+    updateClock();
+    setInterval(updateClock, 1000);
+</script>
+   <script src="theme.js"></script>
+</body>
+</html>

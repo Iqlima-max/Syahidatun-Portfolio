@@ -1,0 +1,334 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mima | Things I Love</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="index.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+
+    <header class="header">
+
+        <a href="index.html" class="logo">
+            PERSONAL PORTFOLIO
+        </a>
+
+        <nav class="navbar">
+
+            <a href="index.html">Home</a>
+            <a href="aboutMe.html">About Me</a>
+            <a href="experience.html">Experience</a>
+            <a href="skill.html">Skill</a>
+            <a href="education.html">Education</a>
+            <a href="family.html">Family</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="interest.html">Interest</a>
+            <a href="contact.html">Contact</a>
+
+            <button id="theme-toggle" class="theme-toggle" aria-label="Switch theme">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+
+        </nav>
+
+    </header>
+
+
+    <!-- THINGS I LOVE -->
+
+    <main class="interests-page">
+
+        <section class="interests">
+
+            <!-- PAGE HEADING -->
+
+            <div class="interests-heading">
+
+                <p class="interests-label">A LITTLE ABOUT ME</p>
+
+                <h1>THINGS I <span>LOVE.</span></h1>
+
+                <p class="interests-subtitle">
+                    A little collection of things that make me happy.
+                </p>
+
+            </div>
+
+
+            <!-- INTEREST CONTENT -->
+
+            <div class="interests-content">
+
+            <!-- LEFT MENU -->
+
+<div class="interest-menu">
+
+    <ol class="interest-list">
+
+        <li>
+            <button class="interest-btn active"
+            onclick="showInterest('music', this)">
+                MUSIC
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </button>
+        </li>
+
+        <li>
+            <button class="interest-btn"
+            onclick="showInterest('reading', this)">
+                READING
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </button>
+        </li>
+
+        <li>
+            <button class="interest-btn"
+            onclick="showInterest('kdrama', this)">
+                K-DRAMA
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </button>
+        </li>
+
+        <li>
+            <button class="interest-btn"
+            onclick="showInterest('travelog', this)">
+                TRAVELOG
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </button>
+        </li>
+
+        <li>
+            <button class="interest-btn"
+            onclick="showInterest('photography', this)">
+                PHOTOGRAPHY
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </button>
+        </li>
+
+    </ol>
+
+</div>
+
+
+                <!-- RIGHT DISPLAY -->
+
+                <div class="interest-display">
+
+                   <div id="interest-media">
+
+    <img
+        id="interest-image"
+        src="images/interest.jpeg"
+        alt="Music interest">
+
+    <video
+    id="interest-video"
+    controls
+    muted
+    autoplay
+    loop
+    playsinline
+    style="display: none;">
+</video>
+</div>
+                    <div class="interest-details">
+
+    <p id="interest-number">
+        01 / SOUND & MELODY
+    </p>
+
+    <h2 id="interest-title">MUSIC</h2>
+
+    <p id="interest-description">
+        I enjoy listening to music and discovering songs
+        that match my mood.
+    </p>
+	
+<div id="youtube-link"></div>
+    <div id="spotify-player"></div>
+
+</div>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+const interestData = {
+
+    music: {
+        type: "image",
+        media: "images/interest.jpeg",
+        number: "01 / SOUND & MELODY",
+        title: "MUSIC",
+        description: "I enjoy listening to music and discovering songs that match my mood.",
+        spotify: "https://open.spotify.com/embed/playlist/03UPH4XMRXAesrxAsvaYgF"
+    },
+
+    reading: {
+        type: "image",
+        media: "images/interest2.jpeg",
+        number: "02 / BOOKS & STORIES",
+        title: "READING",
+        description: "I enjoy reading because it allows me to explore different ideas, stories and perspectives."
+    },
+
+    kdrama: {
+        type: "video",
+        media: "videos/kdrama-video.mp4",
+        number: "03 / STORIES ON SCREEN",
+        title: "K-DRAMA",
+        description: "I love watching Korean dramas and enjoying different stories, characters and emotions."
+    },
+
+   travelog: {
+    type: "video",
+    media: "videos/travelog.mp4",
+    number: "04 / PLACES & CULTURES",
+    title: "TRAVELOG",
+    description: "I enjoy watching travelogues to discover beautiful destinations, cultures and lifestyles. One of my favourites is RareTV, a YouTube channel that shares travel-related content.",
+    youtube: "https://www.youtube.com/@rarecation"
+},
+    photography: {
+        type: "image",
+        media: "images/photography.jpeg",
+        number: "05 / MOMENTS & MEMORIES",
+        title: "PHOTOGRAPHY",
+        description: "I love capturing beautiful surroundings, special moments and little details through photographs."
+    }
+
+};
+       
+function showInterest(name, button) {
+
+    const interest = interestData[name];
+
+    if (!interest) return;
+
+    const interestImage = document.getElementById("interest-image");
+    const interestVideo = document.getElementById("interest-video");
+
+    if (interest.type === "image") {
+
+        interestVideo.pause();
+        interestVideo.removeAttribute("src");
+        interestVideo.load();
+
+        interestVideo.style.display = "none";
+        interestImage.style.display = "block";
+
+        interestImage.src = interest.media;
+        interestImage.alt = interest.title;
+
+  } else {
+
+    interestImage.style.display = "none";
+
+    interestVideo.style.display = "block";
+    interestVideo.src = interest.media;
+    interestVideo.load();
+
+    interestVideo.muted = true;
+    interestVideo.play();
+
+}
+    document.getElementById("interest-number").textContent = interest.number;
+
+    document.getElementById("interest-title").textContent = interest.title;
+
+    document.getElementById("interest-description").textContent = interest.description;
+
+const youtubeLink = document.getElementById("youtube-link");
+
+if (interest.youtube) {
+
+    youtubeLink.innerHTML = `
+        <a href="${interest.youtube}" target="_blank" class="youtube-btn">
+            <i class="fa-brands fa-youtube"></i>
+            VISIT RARETV ON YOUTUBE
+        </a>
+    `;
+
+} else {
+
+    youtubeLink.innerHTML = "";
+
+}
+
+    const spotifyPlayer = document.getElementById("spotify-player");
+
+    if (interest.spotify) {
+
+        spotifyPlayer.innerHTML = `
+            <iframe
+                src="${interest.spotify}"
+                width="100%"
+                height="80"
+                frameborder="0"
+                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                loading="lazy">
+            </iframe>
+        `;
+
+    } else {
+
+        spotifyPlayer.innerHTML = "";
+
+    }
+
+    document.querySelectorAll(".interest-btn").forEach(function(btn) {
+        btn.classList.remove("active");
+    });
+
+    button.classList.add("active");
+
+}
+
+
+    </script>
+
+
+    <!-- THEME SCRIPT -->
+
+    <script src="theme.js"></script>
+<footer class= "footer">
+		<p>
+			&copy 2026 SYAHIDATUN IQLIMA.
+			ALL RIGHTS RESERVED.
+		</p>
+		<p>
+			DESIGN AS A PERSONAL WEBSITE.
+		</p>
+	</footer>
+
+
+</body>
+
+</html>

@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mima | Personal Portfolio</title>
+
+    <!-- Connect CSS -->
+    <link rel="stylesheet" href="index.css">
+
+   <!-- Font Awesome Icons -->
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+
+    <header class="header">
+
+        <a href="#home" class="logo">
+            PERSONAL PORTFOLIO
+        </a>
+
+        <nav class="navbar">
+    <a href="index.html">Home</a>
+    <a href="aboutMe.html">About Me</a>
+    <a href="experience.html">Experience</a>
+    <a href="skill.html">Skill</a>
+    <a href="education.html">Education</a>
+    <a href="family.html">Family</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="interest.html">Interest</a>
+    <a href="contact.html">Contact</a>
+
+    <button id="theme-toggle" class="theme-toggle" aria-label="Switch theme">
+    <i class="fa-solid fa-moon"></i>
+</button>
+</nav>
+    </header>
+
+
+    <!-- GALLERY SECTION -->
+
+    <section class="gallery">
+
+        <!-- GALLERY HEADING -->
+
+        <div class="gallery-heading">
+
+            <p class="gallery-label">CAPTURED MOMENT</p>
+
+            <h1>A COLLECTION OF <span>MEMORIES</span></h1>
+
+            <p class="gallery-subtitle">
+                Every picture holds a story, and every story
+                represents a part of my journey through life.
+            </p>
+
+        </div>
+
+
+        <!-- GALLERY INTRODUCTION -->
+
+        <div class="gallery-intro">
+
+            <h2>A JOURNEY THROUGH MY LIFE</h2>
+
+            <p>
+                From my early childhood days at PASTI to my current
+                university life, these photographs capture the
+                moments, experiences and memories that have shaped me.
+            </p>
+
+        </div>
+
+
+        <!-- HORIZONTAL GALLERY -->
+
+        <div class="gallery-container">
+
+            <div class="gallery-track">
+
+
+                <!-- PASTI -->
+
+                <div class="gallery-item"
+                     onclick="openGallery(this)"
+                     data-title="My PASTI Days"
+                     data-description="Memories from my early childhood days at PASTI."
+                     data-gallery="pasti">
+
+                    <img src="images/gallery1.jpeg" alt="PASTI Memories">
+
+                    <div class="gallery-item-info">
+                        <span>01 / CHILDHOOD</span>
+                        <h3>PASTI DAYS</h3>
+                    </div>
+
+                </div>
+
+
+                <!-- PRIMARY SCHOOL -->
+
+                <div class="gallery-item"
+                     onclick="openGallery(this)"
+                     data-title="Primary School Memories"
+                     data-description="Memories and experiences from my primary school years."
+                     data-gallery="primary">
+
+                    <img src="images/gallery5.jpeg" alt="Primary School">
+
+                    <div class="gallery-item-info">
+                        <span>02 / SCHOOL LIFE</span>
+                        <h3>PRIMARY SCHOOL</h3>
+                    </div>
+
+                </div>
+
+
+                <!-- SECONDARY SCHOOL -->
+
+                <div class="gallery-item"
+                     onclick="openGallery(this)"
+                     data-title="Secondary School Memories"
+                     data-description="A memorable chapter filled with friendships, learning and school experiences."
+                     data-gallery="secondary">
+
+                    <img src="images/gallery9.jpeg" alt="Secondary School">
+
+                    <div class="gallery-item-info">
+                        <span>03 / SCHOOL LIFE</span>
+                        <h3>SECONDARY SCHOOL</h3>
+                    </div>
+
+                </div>
+
+
+                <!-- UNIVERSITY -->
+
+                <div class="gallery-item"
+                     onclick="openGallery(this)"
+                     data-title="University Life"
+                     data-description="My journey as a university student, filled with new experiences and unforgettable moments."
+                     data-gallery="university">
+
+                    <img src="images/gallery19.jpeg" alt="University Life">
+
+                    <div class="gallery-item-info">
+                        <span>04 / UNIVERSITY</span>
+                        <h3>UNIVERSITY LIFE</h3>
+                    </div>
+
+                </div>
+
+
+                <!-- INTERNSHIP -->
+
+                <div class="gallery-item"
+                     onclick="openGallery(this)"
+                     data-title="Internship Journey"
+                     data-description="A glimpse of my industrial training experience and professional journey."
+                     data-gallery="internship">
+
+                    <img src="images/gallery23.jpeg" alt="Internship">
+
+                    <div class="gallery-item-info">
+                        <span>05 / EXPERIENCE</span>
+                        <h3>INTERNSHIP</h3>
+                    </div>
+
+                </div>
+
+
+                <!-- RECENT MEMORIES -->
+
+                <div class="gallery-item"
+                     onclick="openGallery(this)"
+                     data-title="Recent Memories"
+                     data-description="Some of the latest moments and experiences that I would love to remember."
+                     data-gallery="recent">
+
+                    <img src="images/gallery34.jpeg" alt="Recent Memories">
+
+                    <div class="gallery-item-info">
+                        <span>06 / PRESENT</span>
+                        <h3>RECENT MEMORIES</h3>
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+
+        <p class="gallery-hint">
+            <i class="fa-solid fa-arrow-left"></i>
+            DRAG OR SCROLL TO EXPLORE
+            <i class="fa-solid fa-arrow-right"></i>
+        </p>
+
+    </section>
+
+
+    <!-- IMAGE GALLERY POPUP -->
+
+    <div class="gallery-popup" id="gallery-popup">
+
+        <div class="gallery-popup-content">
+
+            <button class="gallery-close" onclick="closeGallery()">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <!-- DESCRIPTION AT THE TOP -->
+
+            <div class="popup-info">
+
+                <h2 id="popup-title"></h2>
+
+                <p id="popup-description"></p>
+
+            </div>
+
+
+            <!-- MULTIPLE IMAGES -->
+
+            <div class="popup-gallery" id="popup-gallery">
+
+                <!-- Images will appear here -->
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ENLARGED IMAGE -->
+
+    <div class="image-zoom" id="image-zoom" onclick="closeZoom()">
+
+        <button class="zoom-close">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <img id="zoomed-image" src="" alt="Enlarged Memory">
+
+    </div>
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        <p>
+            &copy; 2026 SYAHIDATUN IQLIMA.
+            ALL RIGHTS RESERVED.
+        </p>
+
+        <p>
+            DESIGN AS A PERSONAL WEBSITE.
+        </p>
+
+    </footer>
+
+
+    <!-- GALLERY JAVASCRIPT -->
+
+    <script>
+
+        // GALLERY IMAGES
+
+        const galleryData = {
+
+            pasti: [
+                "images/gallery1.jpeg",
+                "images/gallery2.jpeg",
+                "images/gallery3.jpeg",
+                "images/gallery4.jpeg"
+            ],
+
+            primary: [
+                "images/gallery5.jpeg",
+                "images/gallery6.jpeg",
+                "images/gallery7.jpeg",
+                "images/gallery8.jpeg"
+
+            ],
+
+               secondary: [
+    "images/gallery9.jpeg",
+    "images/gallery10.jpeg",
+    "images/gallery11.jpeg",
+    "images/gallery12.jpeg",
+    "images/gallery14.jpeg",
+    "videos/gallery1-video.mp4",
+],
+            
+
+            university: [
+    "images/gallery15.jpeg",
+    "images/gallery16.jpeg",
+    "images/gallery17.jpeg",
+    "images/gallery18.jpeg",
+     "images/gallery19.jpeg",
+    "images/gallery20.jpeg",
+    "images/gallery21.jpeg",
+    "images/gallery22.jpeg",
+    "videos/gallery-video.mp4",
+
+
+            ],
+
+            internship: [
+                "images/gallery23.jpeg",
+    "images/gallery24.jpeg",
+    "images/gallery25.jpeg",
+    "images/gallery26.jpeg",
+     "images/gallery27.jpeg",
+    "images/gallery28.jpeg",
+    "images/gallery29.jpeg",
+    "videos/gallery2.mp4",
+            ],
+
+            recent: [
+                "images/gallery30.jpeg",
+    "images/gallery31.jpeg",
+    "images/gallery32.jpeg",
+    "images/gallery33.jpeg",
+     "images/gallery34.jpeg",
+    "images/gallery35.jpeg",
+    "videos/gallery3-video.mp4",
+
+            ]
+
+        };
+
+
+        // OPEN GALLERY
+
+        function openGallery(item) {
+
+            const galleryName = item.dataset.gallery;
+            const title = item.dataset.title;
+            const description = item.dataset.description;
+
+            const images = galleryData[galleryName];
+
+            document.getElementById("popup-title").textContent = title;
+
+            document.getElementById("popup-description").textContent = description;
+
+            const galleryContainer = document.getElementById("popup-gallery");
+
+            galleryContainer.innerHTML = "";
+
+images.forEach(function(image, index) {
+
+    if (image.endsWith(".mp4")) {
+
+       const video = document.createElement("video");
+
+video.src = image;
+video.onerror = function() {
+    alert("Video gagal dimuatkan: " + image);
+};
+
+video.onloadeddata = function() {
+    console.log("Video berjaya dimuatkan!");
+};
+video.controls = true;
+video.preload = "auto";
+video.playsInline = true;
+
+const source = document.createElement("source");
+source.src = image;
+source.type = "video/mp4";
+
+video.appendChild(source);
+
+galleryContainer.appendChild(video);
+    } else {
+
+        const img = document.createElement("img");
+
+        img.src = image;
+        img.alt = title + " " + (index + 1);
+
+        img.onclick = function() {
+            zoomImage(image);
+        };
+
+        galleryContainer.appendChild(img);
+
+    }
+
+});
+                        document.getElementById("gallery-popup").classList.add("active");
+
+        }
+
+
+        // CLOSE GALLERY
+
+        function closeGallery() {
+
+            document.getElementById("gallery-popup").classList.remove("active");
+
+        }
+
+
+        // ZOOM IMAGE
+
+        function zoomImage(image) {
+
+            document.getElementById("zoomed-image").src = image;
+
+            document.getElementById("image-zoom").classList.add("active");
+
+        }
+
+
+        // CLOSE ZOOM
+
+        function closeZoom() {
+
+            document.getElementById("image-zoom").classList.remove("active");
+
+        }
+
+
+        // CLOSE POPUP WHEN CLICKING OUTSIDE
+
+        document.getElementById("gallery-popup").addEventListener("click", function(event) {
+
+            if (event.target === this) {
+                closeGallery();
+            }
+
+        });
+
+
+        // CLOSE WITH ESCAPE KEY
+
+        document.addEventListener("keydown", function(event) {
+
+            if (event.key === "Escape") {
+                closeZoom();
+                closeGallery();
+            }
+
+        });
+
+    </script>
+
+
+    <script src="theme.js"></script>
+
+</body>
+
+</html>
